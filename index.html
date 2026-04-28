@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Distance Vector Routing Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Distance Vector Routing Simulator</h1>
+    <div class="status">
+      <span id="conn-dot" class="dot off"></span>
+      <span id="conn-text">connecting…</span>
+      <span class="sep">·</span>
+      <span>Tick <b id="tick">0</b></span>
+      <span class="sep">·</span>
+      <span id="run-state">stopped</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel topology">
+      <div class="panel-head">
+        <h2>Network topology</h2>
+        <div class="controls">
+          <button data-act="start">Start</button>
+          <button data-act="stop">Stop</button>
+          <button data-act="step">Step</button>
+          <button data-act="reset">Reset</button>
+        </div>
+      </div>
+      <svg id="graph" viewBox="0 0 760 500" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="topo-controls">
+        <fieldset>
+          <legend>Add node</legend>
+          <input id="new-node" placeholder="R6" />
+          <button id="btn-add-node">Add</button>
+        </fieldset>
+        <fieldset>
+          <legend>Remove node</legend>
+          <select id="rm-node"></select>
+          <button id="btn-rm-node">Remove</button>
+        </fieldset>
+        <fieldset>
+          <legend>Add link</legend>
+          <select id="add-a"></select>
+          <select id="add-b"></select>
+          <input id="add-cost" type="number" min="1" max="15" value="1" />
+          <button id="btn-add-link">Add</button>
+        </fieldset>
+        <fieldset>
+          <legend>Link action</legend>
+          <select id="link-pick"></select>
+          <button id="btn-fail">Fail</button>
+          <button id="btn-recover">Recover</button>
+          <button id="btn-rm-link">Remove</button>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="panel tables">
+      <div class="panel-head"><h2>Routing tables</h2></div>
+      <div id="tables-grid" class="tables-grid"></div>
+    </section>
+
+    <section class="panel log">
+      <div class="panel-head">
+        <h2>Message log</h2>
+        <button id="btn-clear-log">Clear</button>
+      </div>
+      <ol id="log"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <span>Distance Vector (RIP-style) · split horizon + poison reverse · ∞ = 16 hops</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
